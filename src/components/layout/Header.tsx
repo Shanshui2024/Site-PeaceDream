@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/data/site";
+import { activityPlatformUrl, site } from "@/data/site";
 
 /** 团队相关锚点，收进「团队」下拉，避免平级导航过长 */
 const teamLinks = [
@@ -51,6 +51,23 @@ function DownloadIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+function ActivityIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="square"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="16" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false); // 移动端抽屉
   const [teamOpen, setTeamOpen] = useState(false); // 桌面端团队下拉
@@ -93,9 +110,9 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-panel/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-3 sm:px-5">
         {/* 品牌 */}
-        <a href="/" className="group flex items-center gap-2.5">
+        <a href="/" className="group flex shrink-0 items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/favicon.ico"
@@ -104,7 +121,7 @@ export default function Header() {
             height={28}
             className="h-7 w-7 rounded-[6px] transition-transform duration-300 group-hover:rotate-6"
           />
-          <span className="text-[15px] font-semibold tracking-[0.1em]">
+          <span className="whitespace-nowrap text-[15px] font-semibold tracking-[0.1em]">
             {site.nameEn.toUpperCase()}
           </span>
           <span className="hidden text-xs text-muted sm:inline">
@@ -167,15 +184,26 @@ export default function Header() {
           )}
         </nav>
 
-        {/* 右侧操作区 */}
-        <div className="flex items-center gap-2">
+        {/* 右侧操作区：小屏只显示图标，文字入口保留在抽屉菜单 */}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <a
             href="/download/"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:opacity-90 active:scale-[0.97]"
+            aria-label="下载中心"
+            className="inline-flex items-center justify-center rounded-lg bg-accent px-2.5 py-2 text-white shadow-sm transition-all duration-200 hover:opacity-90 active:scale-[0.97] sm:gap-1.5 sm:px-4 sm:text-sm sm:font-medium"
           >
             <DownloadIcon />
             <span className="hidden sm:inline">下载中心</span>
-            <span className="sm:hidden">下载</span>
+          </a>
+
+          <a
+            href={activityPlatformUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="活动平台"
+            className="hidden items-center justify-center rounded-lg bg-accent px-2.5 py-2 text-white shadow-sm transition-all duration-200 hover:opacity-90 active:scale-[0.97] sm:inline-flex sm:gap-1.5 sm:px-4 sm:text-sm sm:font-medium"
+          >
+            <ActivityIcon />
+            <span className="hidden sm:inline">活动平台</span>
           </a>
 
           {/* 汉堡按钮（仅移动端） */}
@@ -253,9 +281,20 @@ export default function Header() {
                 <a
                   href="/download/"
                   onClick={() => setOpen(false)}
-                  className="mx-1 mt-2 mb-1 block rounded-lg bg-accent px-3 py-2.5 text-center text-sm font-medium text-white"
+                  className="mx-1 mt-2 block rounded-lg bg-accent px-3 py-2.5 text-center text-sm font-medium text-white"
                 >
                   下载中心
+                </a>
+              </li>
+              <li>
+                <a
+                  href={activityPlatformUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="mx-1 mt-2 mb-1 block rounded-lg bg-accent px-3 py-2.5 text-center text-sm font-medium text-white"
+                >
+                  活动平台
                 </a>
               </li>
             </ul>

@@ -24,6 +24,10 @@ export const site = {
 /** QQ 加群链接 —— 全站共用一份定义 */
 export const qqGroupUrl = "https://qm.qq.com/q/H3HMtMuBiw";
 
+/** 和梦活动用户平台 —— 多活动报名、审核进度查询与活动资讯 */
+export const activityPlatformUrl =
+  "https://aa1665143adf683f9.app.workbuddy.host/?sharecode=XTFVHLNEDF";
+
 export const stats = [
   { value: "472", label: "体系总人数", note: "截至 2026 年末" },
   { value: "147%", label: "年度人数增长率", note: "2026 年重点招募新人" },
